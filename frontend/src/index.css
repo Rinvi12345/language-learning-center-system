@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* Аккуратный фокус для доступности */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-white;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+
+  /* Скроллбар */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-200 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-300;
+  }
+}
+
+@layer components {
+  /* Плоские элементы без скруглений-«пилюль», теней и анимаций. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2
+           text-sm font-medium
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-300 bg-white text-ink-800 hover:bg-ink-50;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100 hover:text-ink-900;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .btn-mint {
+    @apply btn bg-mint-600 text-white hover:bg-mint-700;
+  }
+
+  .input {
+    @apply w-full rounded border border-ink-300 bg-white px-3 py-2 text-sm
+           text-ink-900 placeholder:text-ink-400
+           focus:border-brand-600 focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1 block text-[13px] font-medium text-ink-700;
+  }
+
+  .card {
+    @apply rounded border border-ink-200 bg-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded px-2 py-0.5
+           text-[11px] font-medium uppercase tracking-wide;
+  }
+
+  .badge-new {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+  .badge-paid {
+    @apply badge bg-brand-100 text-brand-700;
+  }
+  .badge-approved {
+    @apply badge bg-mint-100 text-mint-700;
+  }
+  .badge-rejected {
+    @apply badge bg-red-100 text-red-700;
+  }
+  .badge-neutral {
+    @apply badge bg-ink-100 text-ink-600;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded border border-ink-200 bg-white;
+  }
+
+  .table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .table thead th {
+    @apply whitespace-nowrap border-b border-ink-200 bg-ink-100 px-3 py-2
+           text-left text-[12px] font-semibold text-ink-700;
+  }
+
+  .table tbody td {
+    @apply border-b border-ink-200 px-3 py-2 align-middle text-ink-700;
+  }
+
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .table tbody tr:hover {
+    @apply bg-ink-50;
+  }
+
+  .stat-card {
+    @apply card flex flex-col gap-1 p-4;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold text-ink-900;
+  }
+
+  .muted {
+    @apply text-sm text-ink-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

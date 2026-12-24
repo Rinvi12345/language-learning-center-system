@@ -1,0 +1,32 @@
+{
+  "name": "duolanguage-backend",
+  "version": "1.0.0",
+  "description": "Backend для языкового учебного центра DuoLanguage",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "console": "node src/cli/console-app.js",
+    "init-db": "node src/scripts/init-db.js",
+    "test": "node tests/test-db-objects.js && node tests/test-procedures.js && node tests/test-workflow.js && node tests/test-api.js",
+    "test:db": "node tests/test-db-objects.js && node tests/test-procedures.js && node tests/test-workflow.js",
+    "test:api": "node tests/test-api.js",
+    "test:console": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/test-console-app.ps1",
+    "test:all": "npm test && npm run test:console"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.3",
+    "pg-hstore": "^2.3.4",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

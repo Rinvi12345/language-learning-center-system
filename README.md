@@ -1,4 +1,3 @@
-# language-learning-center-system
 # DuoLanguage — учебный центр: сайт, заявки, обучение и платежи (React → Express → PostgreSQL)
 
 Курсовая работа по дисциплине «Системы управления базами данных».
@@ -142,12 +141,11 @@ npm run console
 
 | Папка / файл | Что внутри |
 |---|---|
-| `backend/` | API на Node.js/Express: `src/index.js` — точка входа; `src/db.js` — пул PostgreSQL; `src/routes/` — 12 модулей API; `src/middleware/` — JWT, роли, ограничитель попыток входа; `src/cli/` — консоль; `src/scripts/init-db.js` — развёртывание БД; `tests/` — автопроверки; `tools/` — диагностика БД. Настройки — `.env.example` (`.env` создаётся локально) |
+| `backend/` | API на Node.js/Express: `src/index.js` — точка входа; `src/db.js` — пул PostgreSQL; `src/routes/` — 12 модулей API; `src/middleware/` — JWT, роли, ограничитель попыток входа; `src/cli/` — консоль; `src/scripts/init-db.js` — развёртывание БД; `tests/` — автопроверки. Настройки — `.env.example` (`.env` создаётся локально) |
 | `frontend/` | React 18 + TypeScript + Vite + Tailwind CSS: `src/pages/` — страницы и кабинеты, `src/components/` — меню, поддержка и UI-компоненты, `src/services/` — HTTP-клиент, `src/contexts/` — авторизация. `dist/` — готовая сборка |
 | `database/` | `schema.sql` — 16 таблиц; `seed.sql` — демо-данные; `views.sql` — 5 представлений; `triggers.sql` — 6 триггеров; `procedures.sql` — процедуры и функции; `migration.sql` — идемпотентная миграция существующей БД |
-| `tools/` | `start-gui.js` — лаунчер GUI; `graphviz/` — отдельные опыты с Graphviz и свои зависимости (к работе приложения не относятся) |
-| `docs/` | `deliverables/` — доклад, презентация и скриншоты; `screenshots/` — отдельные снимки экрана; `backup/` — исходный отчёт; `research/` — извлечения, дампы и скрипты исследования |
-| `archive/` | История: прежняя JavaFX/Maven-версия, старые сборки, рендеры и кэши. Текущее приложение её не использует; пути внутри могут относиться к старой структуре |
+| `tools/` | `start-gui.js` — лаунчер GUI |
+| `docs/` | `deliverables/` — доклад, презентация и скриншоты; `screenshots/` — отдельные снимки экрана; `backup/` — исходный отчёт |
 | `.github/workflows/ci.yml` | CI: PostgreSQL 16 в сервисе, Node.js 20, развёртывание базы, тесты API и БД, typecheck и сборка интерфейса |
 | `Запуск DuoLanguage (GUI).bat`, `Запуск DuoLanguage.bat` | Штатные точки входа для Windows: графическая и консольная версии |
 
@@ -471,3 +469,32 @@ npm run build
 CI предусмотрен в `.github/workflows/ci.yml`: push в `main`/`master` и pull request, Ubuntu,
 сервис PostgreSQL 16, Node.js 20, `npm ci` в `backend` и `frontend`, `npm run init-db`, `npm test`,
 затем `typecheck` и `build`. Консольные сценарии и браузерные E2E в CI не входят; удалённый
+запуск GitHub Actions в этой рабочей копии не проверялся.
+
+## Что проверено, а что нет
+
+Проверено на этой машине (Windows; Node.js v24.22.3; PostgreSQL 18.6):
+
+* `npm run init-db` разворачивает схему и демо-данные; в базе 16 таблиц, 5 представлений,
+  6 триггеров, 8 процедур; скрипты развёртывания применяются без ошибок;
+* `npm test` завершён с кодом 0: все четыре набора, включая **60 из 60** HTTP-проверок; триггеры,
+  процедуры, ограничения и негативные сценарии заявки срабатывают; временная БД удалена;
+* `npm run test:console` — **7 из 7** сценариев прошли; `frontend` проверялся командами
+  `npm run typecheck` и `npm run build` — успешно;
+* запуск через `tools/start-gui.js`: сервер поднимается, `/api/health` отвечает, главная страница
+  отдаётся по HTTP (открытие браузера при этой проверке было перехвачено).
+
+**Не проверено:**
+
+* нет автоматизированного сквозного сценария в реальном видимом браузере («кликами» по всем
+  ролям и на мобильной ширине) — это ручная проверка; готовые скриншоты лежат в `docs/`;
+* GitHub Actions на удалённом репозитории не запускался; развёртывание на внешний сервер, домен,
+  HTTPS и работа под нагрузкой не проверялись;
+* онлайн-платёжные системы, почтовые уведомления и отдельная авторизация для поддержки/гостя в
+  консоли в проект не входят.
+
+## Документы и материалы
+
+* [Доклад](docs/deliverables/доклад.docx) и [презентация](docs/deliverables/SUBD_prezentatsi_language_center.pptx).
+* [Скриншоты к докладу](docs/deliverables/screenshots/) и [отдельные снимки экрана](docs/screenshots/).
+* [Исходная версия отчёта](docs/backup/Отчёт_original.docx).

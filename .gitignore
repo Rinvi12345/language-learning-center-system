@@ -252,3 +252,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- DuoLanguage: локальные исключения проекта ---
+node_modules/
+*.log
+.idea/
+.vscode/
+*.iws
+.DS_Store
+.turbo/
+docs/deliverables/
